@@ -1,0 +1,71 @@
+{
+  "base_package": "image-25.bin",
+  "base_sha256": "59e5d1642a1cf3353467bd22a4b1adccd9457ed745cb424f931eddbd2e5a7446",
+  "base_installed_bank": "A",
+  "target_sha256_before_link": "ec40d06e3bf37bf1ac87b4365ebe4f87ad61e2147969abd4f8f02c3567d3768b",
+  "target_length": 156,
+  "requested_build": 26,
+  "record_bytes": 20,
+  "method": "kind=0 copies logical base-package bytes, kind=1 copies from literal medium. CRC over first 16. Duplicate is okay only if identical bytes and target context. Dest byte ranges must cover target exactly without gaps or overlaps.",
+  "wire_layout": "magic DP26, record seq, target offset, source offset, length all u16, kind/baseBuild/newBuild/flags u8, CRC32 LE.",
+  "target_link": {
+    "type": "relocatable Thumb pointers",
+    "pointers_offsets": [
+      4,
+      16,
+      24
+    ],
+    "board_flash_offset": 256,
+    "new_spare_bank": "B"
+  },
+  "evidence": {
+    "before_patch": [
+      {
+        "at": 2940,
+        "bank": "A",
+        "actual_accepted_image": 25,
+        "wear_at_tail": "unreadable if used as transport source beyond bytes [64,72)"
+      },
+      {
+        "at": 2945,
+        "side": "factory-package",
+        "immutable_canonical_original_nonrelocated": true,
+        "side_stays_available": true
+      }
+    ],
+    "phys_strip": {
+      "only_two_fragments_at_once": true,
+      "cannot_read_and_write_selected_medium_simultaneously": true,
+      "receipt_is_hash_of_byte_contents": true
+    },
+    "incoming_record_order": [
+      0,
+      2,
+      1,
+      2,
+      3,
+      4,
+      6,
+      5
+    ],
+    "what_reappears_during_wire_reboot": "stale target package identity from 24→25, invalid despite matching sequence",
+    "receive_again_after_restart": {
+      "at": 3090,
+      "same_patch_26_complete": true,
+      "old_boot_not_current": true
+    },
+    "first_real_B_use": {
+      "at": 3360,
+      "program_bytes_before_disruption": 144,
+      "written_image_prefix_requires_physical_scan": true,
+      "old_A_still_serves": 25
+    },
+    "next_new_test": {
+      "at": 3500,
+      "current_nor_copy_crc_valid": true,
+      "matching_eeprom_for_build_26": true,
+      "actual_reference_old_pointer_addr_differs": true
+    },
+    "one_old_acceptance": "factory reader for 431 remains valid without rewriting legacy record into the patch target"
+  }
+}

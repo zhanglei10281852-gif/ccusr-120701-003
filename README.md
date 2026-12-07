@@ -15,3 +15,5 @@ node rom-probe.mjs 708 0 见证盘 NOR盘 是独立读入已写介质的 ROM 探
 共用写具 node programmer-fixture.mjs 0 盘 是 TCP JSON 接触电源（read、attach/sample/detach，均跟真实接脚）。独立课台 node course-hardware.mjs reference-seat 0 课台盘 EEPROM盘 参比日志 fixtures/factory-cal.bin，另有 legacy-reader。HTTP GET/POST /course，POST 带当前课台 boot、challenge、boardToken、at、unit、mount、calSlot（32或80）、format、certificate、oldUnit；本端只按自己的实际介质和证书出独立回读，而且两课台协议仍有不同的数据来源。rom-probe.mjs 的第五、六参数接这两份独立课台盘，要求新质询符合真正回读（按键盘提供的旧接口实测时可省两个端）。cross-bank-repair.json 记录新的完整性场景及既有承诺。
 
 参比课台在实际签收时要对两个通道各有 low 和 high 的读/提交。calibration-seat 的 read/commit 另带 point=low 或 high；记录的 ADC 和参比温度需与 EEPROM 实际记录中的两个值相符，并同一真实参比代。旧端仍用自己原始版的字节及当前独立回读。
+
+实际更新插片 node fragment-strip.mjs 0 盘，TCP 行JSON。read；insert 带boot/at/medium/pack/contact=pin-seat；remove 用pin-out。fragment 给当前 medium/pack、slot 0或1和20字节hex，只有CRC正确才写当前物理槽，已有槽覆盖。read-slot 查当前接触所带的真实原字节，重启清接触但保物理槽。patch-service.json 给 DP26 实际原件和支持的操作；patch-26.deltas 与 literals 是可信的合成来件，不含完成安装状态。
