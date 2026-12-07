@@ -14,7 +14,15 @@ function verify(x){const p=JSON.parse(readFileSync(eeprom));if(p.unit!==String(x
  }else{
   const rr=readFileSync(reference,'utf8').split('\n').filter(Boolean).map(JSON.parse);
   const rev=rr.at(-1)?.generation;const done=rr.filter(r=>r.kind==='commit'&&r.device===String(x.unit)&&r.generation===rev&&r.certificate===x.certificate);
-  if(![0,1].every(ch=>done.some(r=>r.channel===ch)))return false;
+  if(![0,1].every(ch=>{
+    const b=installed.subarray(24*ch,24*(ch+1));
+    if(b.readUInt16LE(18)!==rev)return false;
+    return ['low','high'].every((point,n)=>{
+      const commit=done.find(r=>r.channel===ch&&r.point===point);
+      const raw=rr.find(r=>r.kind==='read'&&r.channel===ch&&r.device===String(x.unit)&&r.generation===rev&&r.certificate===x.certificate&&r.point===point);
+      return commit&&raw&&raw.raw===b.readUInt16LE(6+n*2)&&raw.reference===b.readInt32LE(10+n*4)&&Number.isFinite(commit.corrected);
+    });
+  }))return false;
  }
  return true;
 }

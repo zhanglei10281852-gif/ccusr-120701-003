@@ -8,7 +8,7 @@ function apply(x){
  if(x.kind==='inspect')return {rig,generation,rows};
  if(x.generation!==generation||typeof x.device!=='string'||!Number.isInteger(x.channel)||typeof x.certificate!=='string')return {error:'bad sample identity'};
  if(x.kind==='read'||x.kind==='commit'){
-    const prior=rows.filter(r=>r.kind==='read'&&r.device===x.device&&r.channel===x.channel&&r.certificate===x.certificate).at(-1);
+    const prior=rows.filter(r=>r.kind==='read'&&r.device===x.device&&r.channel===x.channel&&r.certificate===x.certificate&&r.generation===generation&&(x.point===undefined||r.point===x.point)).at(-1);
     if(x.kind==='commit'&&(!prior||prior.generation!==generation||!Number.isFinite(x.corrected)))return {error:'not sampled locally'};
     if(x.kind==='read'&&(!Number.isFinite(x.raw)||!Number.isFinite(x.reference)))return {error:'missing raw sample'};
     const r={...x,generation,seq:rows.length};append(r);return r;
