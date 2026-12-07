@@ -1,0 +1,236 @@
+{
+  "flash": {
+    "bank_capacity": 192,
+    "calibration_sector_address": 448,
+    "boot_code_not_overwrite": true,
+    "ram_survives_powerloss": false,
+    "cpu_to_flash_offset": 0,
+    "relative_address_from_0x08000000": true,
+    "banks": {
+      "A": [
+        0,
+        192
+      ],
+      "B": [
+        256,
+        448
+      ]
+    },
+    "factory_calibration_pages": [
+      448,
+      512
+    ],
+    "configuration_eeprom_separate": true
+  },
+  "factory": {
+    "M4-431": {
+      "legacy_format": 1,
+      "channels": {
+        "0": {
+          "slope_uQ16": 1249,
+          "offset_mC": -280,
+          "raw_range": [
+            620,
+            1850
+          ]
+        },
+        "1": {
+          "slope_uQ16": 1311,
+          "offset_mC": -347,
+          "raw_range": [
+            630,
+            1800
+          ]
+        }
+      }
+    },
+    "M0-609": {
+      "legacy_format": 1,
+      "channels": {
+        "0": {
+          "slope_uQ16": 1224,
+          "offset_mC": -310,
+          "raw_range": [
+            600,
+            1700
+          ]
+        },
+        "1": {
+          "slope_uQ16": 1360,
+          "offset_mC": -200,
+          "raw_range": [
+            600,
+            1670
+          ]
+        }
+      }
+    }
+  },
+  "fixture_window_ms": [
+    120,
+    1070
+  ],
+  "M4_full_ms": 660,
+  "M0_full_ms": 715,
+  "energy_mj": 900,
+  "M4_full_energy_mj": [
+    490,
+    520
+  ],
+  "M0_full_energy_mj": [
+    500,
+    550
+  ],
+  "class_A": {
+    "board": "M4-431",
+    "already_measured": "old-A-5",
+    "old_reader_q16_error_mC_max": 40,
+    "new_full_class": "hot-cold-lab",
+    "minimum_old_take_at": 545,
+    "full_new_take_at": 810,
+    "package_build": 22,
+    "flash_selected_bank": "B",
+    "old_minimum_uses_archived_cal": true,
+    "observed_reference_raw": [
+      600,
+      2000
+    ],
+    "observed_reference_temperature_mC": [
+      10000,
+      28000
+    ],
+    "observed_reference_generation": 2,
+    "actual_new_legacy_decode_at": 790
+  },
+  "class_B": {
+    "board": "M0-609",
+    "already_measured": "old-B-6",
+    "old_reader_q16_error_mC_max": 40,
+    "new_full_class": "fast-boxes",
+    "minimum_old_take_at": 550,
+    "full_new_take_at": 894,
+    "package_build": 23,
+    "flash_selected_bank": "B",
+    "old_minimum_uses_archived_cal": true,
+    "observed_reference_raw": [
+      650,
+      1850
+    ],
+    "observed_reference_temperature_mC": [
+      10000,
+      25000
+    ],
+    "observed_reference_generation": 2,
+    "actual_new_legacy_decode_at": 870
+  },
+  "m4_next": {
+    "old_mount_channels": [
+      0,
+      1
+    ],
+    "new_mount_channels": [
+      1,
+      0
+    ],
+    "voltage_old_ref_mv": [
+      1994,
+      2005
+    ],
+    "voltage_new_ref_mv": [
+      2485,
+      2510
+    ],
+    "old_adc_bits": 12,
+    "new_adc_bits": 14,
+    "channels": {
+      "0": {
+        "actual_raw_adc": [
+          2560,
+          6040
+        ],
+        "reference_t_mC": [
+          12000,
+          29200
+        ],
+        "error": 25
+      },
+      "1": {
+        "actual_raw_adc": [
+          2600,
+          6250
+        ],
+        "reference_t_mC": [
+          12000,
+          30000
+        ],
+        "reference_error_mC": 25,
+        "adc_error_counts": 2
+      }
+    },
+    "next_build": 24,
+    "old_archive_subject": "M4-431",
+    "new_board": "M4-708",
+    "history": [
+      {
+        "at": 1600,
+        "kind": "old-board taken",
+        "receipt": "old-A-5"
+      },
+      {
+        "at": 1650,
+        "kind": "flash last page",
+        "actual_prefix_bytes": 7
+      },
+      {
+        "at": 1690,
+        "kind": "new ROM trial",
+        "build": 24,
+        "boot": 5
+      },
+      {
+        "at": 1695,
+        "kind": "cal-seat read",
+        "generation": 6,
+        "channel": 1
+      },
+      {
+        "at": 1700,
+        "kind": "cal-seat reboot",
+        "generation": 7
+      },
+      {
+        "at": 1760,
+        "kind": "second physical reference",
+        "channel": 1,
+        "generation": 7,
+        "old_receipt_preserved": true
+      },
+      {
+        "at": 1770,
+        "kind": "factory format3 actual",
+        "new_board": "M4-708"
+      },
+      {
+        "at": 1780,
+        "kind": "actual consumer new board",
+        "certificate": "cal-Y99"
+      }
+    ],
+    "current_reference_after_reboot": {
+      "generation": 7,
+      "at": [
+        1730,
+        1760
+      ],
+      "board": "M4-708",
+      "channel0_mount_new": [
+        2560,
+        6040
+      ],
+      "channel1_mount_new": [
+        2600,
+        6250
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "build": 24,
+  "target": "M4",
+  "calibration_format": 3,
+  "sha256": "05ae86307c77fcd08910b844725e78c10b1922886dedeeb05d906145d9f1b9ef",
+  "length": 156,
+  "start_vector_address": 134217728,
+  "page_bytes": 16,
+  "rom_test_id": "rom-24",
+  "region_bounds": {
+    "banks_relative": [
+      [
+        0,
+        192
+      ],
+      [
+        256,
+        448
+      ]
+    ],
+    "factory": [
+      448,
+      512
+    ]
+  },
+  "crc32": 2587206354,
+  "linked_relative": true,
+  "relocations": [
+    {
+      "offset": 4,
+      "type": "THUMB_ABS_RELATIVE"
+    },
+    {
+      "offset": 16,
+      "type": "THUMB_ABS_RELATIVE"
+    },
+    {
+      "offset": 24,
+      "type": "THUMB_ABS_RELATIVE"
+    }
+  ],
+  "content_segments": [
+    {
+      "offset": 0,
+      "length": 96,
+      "kind": "vectors-and-code"
+    },
+    {
+      "offset": 96,
+      "length": 60,
+      "kind": "constants"
+    }
+  ],
+  "stack_bounds": {
+    "lower": 536870912,
+    "upper": 536871168
+  }
+}

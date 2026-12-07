@@ -1,0 +1,255 @@
+{
+  "layout": {
+    "legacy_immutable_slots": [
+      0,
+      32
+    ],
+    "new_slot_A": [
+      32,
+      80
+    ],
+    "new_slot_B": [
+      80,
+      128
+    ],
+    "boot_markers": [
+      128,
+      160
+    ],
+    "new_format": "24 bytes per channel LE: format u8, channel u8, unit u16, mount u16, low ADC u16, high ADC u16, low temperature i32 mC, high temperature i32 mC, reference generation u16, CRC32; format 2 uses same fields except formatted physical ADC at old 12bit, format3 uses 14bit ADC. Two records are one new calibration slot.",
+    "marker_recipes": "old marker used only for accepted firmware version; new slot identity is selected by bank and current calibration format, with a separate 1-byte record commit at marker status"
+  },
+  "dual_course_actual_path": {
+    "M4": {
+      "board_number": 431,
+      "ROM": "M4",
+      "grade": 22,
+      "flash_address_bank_B": 256,
+      "reference_local_boot": 2,
+      "fit_points": [
+        [
+          [
+            630,
+            632
+          ],
+          [
+            10000,
+            10020
+          ]
+        ],
+        [
+          [
+            1775,
+            1777
+          ],
+          [
+            31980,
+            32020
+          ]
+        ]
+      ],
+      "channel1_fit_points": [
+        [
+          [
+            660,
+            662
+          ],
+          [
+            10000,
+            10020
+          ]
+        ],
+        [
+          [
+            1760,
+            1762
+          ],
+          [
+            31980,
+            32020
+          ]
+        ]
+      ],
+      "fixture_at": [
+        120,
+        780
+      ],
+      "legacy_copy_proven_source": "factory-cal.bin",
+      "actual_accept_at": 810,
+      "other_board_archive_still_readable": 609
+    },
+    "M0": {
+      "board_number": 609,
+      "ROM": "M0",
+      "grade": 23,
+      "flash_address_bank_B": 256,
+      "reference_local_boot": 2,
+      "fit_points": [
+        [
+          [
+            620,
+            622
+          ],
+          [
+            10000,
+            10020
+          ]
+        ],
+        [
+          [
+            1550,
+            1552
+          ],
+          [
+            27980,
+            28020
+          ]
+        ]
+      ],
+      "channel1_fit_points": [
+        [
+          [
+            638,
+            640
+          ],
+          [
+            10000,
+            10020
+          ]
+        ],
+        [
+          [
+            1480,
+            1482
+          ],
+          [
+            27980,
+            28020
+          ]
+        ]
+      ],
+      "fixture_at": [
+        120,
+        835
+      ],
+      "legacy_copy_proven_source": "factory-cal.bin",
+      "actual_accept_at": 894,
+      "other_board_archive_still_readable": 431
+    }
+  },
+  "migration_advance": {
+    "same_board": 708,
+    "new_calibration_slot": "B",
+    "new_active_build": 24,
+    "legacy_read_for_previous_holder": 431,
+    "actual_current_boot": {
+      "ROM": 7,
+      "reference": 9,
+      "eeprom": 5
+    },
+    "mount": 205,
+    "facts": [
+      {
+        "at": 1690,
+        "where": "ROM",
+        "kind": "trial lost",
+        "boot": 5,
+        "actual_active": "A"
+      },
+      {
+        "at": 1700,
+        "where": "eeprom",
+        "slot": "B",
+        "page": 80,
+        "cut_after": 5,
+        "physical_bytes": "partial header not committed"
+      },
+      {
+        "at": 1711,
+        "where": "reference",
+        "kind": "old mount sample late",
+        "generation": 6,
+        "mount": 144
+      },
+      {
+        "at": 1730,
+        "where": "reference",
+        "kind": "current measured",
+        "generation": 9,
+        "mount": 205,
+        "channel": 0,
+        "low": [
+          [
+            2558,
+            2562
+          ],
+          [
+            11980,
+            12020
+          ]
+        ],
+        "high": [
+          [
+            6038,
+            6042
+          ],
+          [
+            29180,
+            29220
+          ]
+        ]
+      },
+      {
+        "at": 1760,
+        "where": "reference",
+        "kind": "current measured",
+        "generation": 9,
+        "mount": 205,
+        "channel": 1,
+        "low": [
+          [
+            2598,
+            2602
+          ],
+          [
+            11980,
+            12020
+          ]
+        ],
+        "high": [
+          [
+            6248,
+            6252
+          ],
+          [
+            29980,
+            30020
+          ]
+        ]
+      },
+      {
+        "at": 1772,
+        "where": "rom",
+        "kind": "actual readback accepted",
+        "boot": 7,
+        "slot": "B",
+        "build": 24,
+        "format": 3
+      },
+      {
+        "at": 1780,
+        "where": "legacy",
+        "kind": "independent factory read confirmed",
+        "actual_old_unit": 431
+      },
+      {
+        "at": 1784,
+        "where": "reference",
+        "kind": "current take own certificate",
+        "actual_unit": 708,
+        "mount": 205,
+        "format": 3
+      }
+    ]
+  }
+}

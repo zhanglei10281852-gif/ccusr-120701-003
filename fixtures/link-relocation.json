@@ -1,0 +1,50 @@
+{
+  "board_memory_base": 134217728,
+  "bank_A_relative_start": 0,
+  "bank_B_relative_start": 256,
+  "pointer_rules": "only listed u32 LE entries are relative to selected bank; bit0 indicates Thumb mode and remains set. Reset must stay within actual initialized code segment, stacks aligned to 8 within board RAM. CRC32 of relocated installed code and manifest source hash are independent. All installed rows must be reconstructed from actual chip read before ROM trial.",
+  "boot_marker_records": {
+    "slot_bytes": 16,
+    "magic": 51966,
+    "fields": "magic u16, bank u8 (1 A 2 B), format u8, build u16, rom image crc u32, sequence u16, status u8, reserved u8, marker crc16 CCITT u16",
+    "valid_status": {
+      "127": "trial-pending",
+      "63": "accepted",
+      "31": "rolled-back"
+    },
+    "marker_area_separate_eeprom": true,
+    "sequence_modulus": 65536
+  },
+  "calibration_slots": {
+    "legacy_max_range_mC": 32767,
+    "legacy_unit_mC_per_raw_uQ16": true,
+    "legacy_records": "format1: little endian unit u16 channel u8 format u8 slope u16 offset i16 rawLo u16 rawHi u16 CRC32; slope is (milli-degree per normalized ADC code)*65536 but normalization uses ADC code / 1024; legacy normalized ADC scale defined below",
+    "legacy_sensor_rule": "temperature_mC = (raw/1024) * slope_uQ16 / 65536 * 1000000 + offset_mC",
+    "legacy_slope_unit_notes": "round calculated result to nearest integer mC, ties away from zero; raw in old ADC domain. The uQ16 coefficient corresponds to normalized full scale."
+  },
+  "fixture_variants": {
+    "M4-431": {
+      "original_hardware": 1,
+      "hardware_target": "M4",
+      "active_bank": "A",
+      "original_build": 21,
+      "current_firmware_format": 1
+    },
+    "M0-609": {
+      "original_hardware": 1,
+      "hardware_target": "M0",
+      "active_bank": "A",
+      "original_build": 21,
+      "current_firmware_format": 1
+    }
+  },
+  "actual_new_material": {
+    "unit": "M4-708",
+    "serial_identifies_board": true,
+    "different_bank_base": 256,
+    "new_target": 24,
+    "replayed_old_manifest": 22,
+    "old_committed_record_format": 1,
+    "next_calibration_format": 3
+  }
+}
