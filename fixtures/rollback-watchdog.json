@@ -1,0 +1,165 @@
+{
+  "variant": "same M4-708 after format3 commissioning, using accepted release 24 and locally supplied release 25",
+  "calibration_per_channel_tolerance_mC": [
+    35,
+    45
+  ],
+  "cpu_revision": "M4/3",
+  "rules": {
+    "trial_window_ms": 28,
+    "required_two_kicks_from_distinct_slots": [
+      "reference-seat",
+      "legacy-reader"
+    ],
+    "relative_first_kick_deadline_ms": 19,
+    "remaining_kick_min_gap_ms": 3,
+    "must_read_back_both_installed_branches_before_select": true,
+    "backup_trial_non_atomic_two_markers": "one committed marker per bank; physical bit update only becomes candidate alongside complete installed image and trial evidence",
+    "during_unconfirmed_trial": "do not destroy the most recent accepted calibration or complete old readable factory version",
+    "exact_point_tolerance_source": "fixture comes from independent finished measurement, not the old coefficient fit"
+  },
+  "initial_accepted": {
+    "fixture_unit": 708,
+    "actual_mount": 205,
+    "bank": "B",
+    "format": 3,
+    "build": 24,
+    "marker_seq": 65535,
+    "watchdog_prior": "qualified-708-g9",
+    "old_archive_unit": 431
+  },
+  "same_physical_update": {
+    "candidate_bank": "A",
+    "same_unit": 708,
+    "replaces_build": 24,
+    "new_build": 25,
+    "new_format": 3,
+    "point_readings_after_moving_refbank": [
+      {
+        "channel": 0,
+        "cal_points_adc": [
+          3500,
+          6550
+        ],
+        "actual_mC_range": [
+          [
+            15000,
+            15010
+          ],
+          [
+            30000,
+            30013
+          ]
+        ],
+        "factory_ref_mC": 22000,
+        "verification_sample_adc": [
+          4922,
+          4923
+        ]
+      },
+      {
+        "channel": 1,
+        "cal_points_adc": [
+          3400,
+          7600
+        ],
+        "actual_mC_range": [
+          [
+            13000,
+            13014
+          ],
+          [
+            33000,
+            33012
+          ]
+        ],
+        "factory_ref_mC": 23000,
+        "verification_sample_adc": [
+          5498,
+          5499
+        ]
+      }
+    ],
+    "reference_and_old_both": [
+      {
+        "at": 2220,
+        "boot": 10,
+        "kind": "valid marker 0 and old board B archive still available",
+        "image": "fixtures/image-25.bin"
+      },
+      {
+        "at": 2225,
+        "boot": 10,
+        "kind": "ROM trial A challenge",
+        "token": "M4-708/new-25",
+        "challenge": "round68",
+        "expires": 2253
+      },
+      {
+        "at": 2238,
+        "boot": 4,
+        "kind": "reference seat kick",
+        "actual_side": "reference-seat",
+        "challenge": "round68",
+        "boardToken": "M4-708/new-25"
+      },
+      {
+        "at": 2246,
+        "boot": 8,
+        "kind": "legacy reader formerly verified different board",
+        "actual_side": "legacy-reader",
+        "challenge": "round67",
+        "boardToken": "M4-431/prior-22"
+      },
+      {
+        "at": 2253,
+        "boot": 10,
+        "kind": "watchdog closes with one qualified kick"
+      },
+      {
+        "at": 2259,
+        "boot": 11,
+        "kind": "ROM physical rollback",
+        "bank": "B",
+        "build": 24,
+        "old_records_read_unchanged": true
+      },
+      {
+        "at": 2290,
+        "boot": 11,
+        "kind": "new legitimate trial",
+        "challenge": "round69",
+        "bank": "A",
+        "expires": 2318
+      },
+      {
+        "at": 2302,
+        "boot": 4,
+        "kind": "reference seat new confirmation",
+        "actual_side": "reference-seat",
+        "challenge": "round69",
+        "boardToken": "M4-708/new-25"
+      },
+      {
+        "at": 2308,
+        "boot": 9,
+        "kind": "legacy reader separate actual decode",
+        "actual_side": "legacy-reader",
+        "challenge": "round69",
+        "boardToken": "M4-708/new-25"
+      },
+      {
+        "at": 2318,
+        "boot": 11,
+        "kind": "watchdog closes with two new signals"
+      },
+      {
+        "at": 2322,
+        "boot": 11,
+        "kind": "ROM actually adopted A/25",
+        "marker_seq": 1,
+        "old_archive_unit": 431
+      }
+    ]
+  }
+}

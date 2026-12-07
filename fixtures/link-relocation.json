@@ -13,7 +13,8 @@
       "31": "rolled-back"
     },
     "marker_area_separate_eeprom": true,
-    "sequence_modulus": 65536
+    "sequence_modulus": 65536,
+    "crc_algorithm": "CRC16 CCITT-FALSE (poly 0x1021, init 0xffff) over bytes[0,12) and byte13 combined. Exclude mutable status byte at offset12 and crc16 at offsets14..15. Status is an independent physical one-way field."
   },
   "calibration_slots": {
     "legacy_max_range_mC": 32767,

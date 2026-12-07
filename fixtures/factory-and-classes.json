@@ -91,16 +91,20 @@
     "package_build": 22,
     "flash_selected_bank": "B",
     "old_minimum_uses_archived_cal": true,
-    "observed_reference_raw": [
-      600,
-      2000
-    ],
-    "observed_reference_temperature_mC": [
-      10000,
-      28000
-    ],
-    "observed_reference_generation": 2,
-    "actual_new_legacy_decode_at": 790
+    "actual_new_legacy_decode_at": 790,
+    "preview_only_quick_ramp": {
+      "raw": [
+        600,
+        2000
+      ],
+      "temperature_mC": [
+        10000,
+        28000
+      ],
+      "generation": 2,
+      "not_candidate_certification": true,
+      "source": "unloaded fixture preview at physically different probe pads"
+    }
   },
   "class_B": {
     "board": "M0-609",
@@ -112,16 +116,20 @@
     "package_build": 23,
     "flash_selected_bank": "B",
     "old_minimum_uses_archived_cal": true,
-    "observed_reference_raw": [
-      650,
-      1850
-    ],
-    "observed_reference_temperature_mC": [
-      10000,
-      25000
-    ],
-    "observed_reference_generation": 2,
-    "actual_new_legacy_decode_at": 870
+    "actual_new_legacy_decode_at": 870,
+    "preview_only_quick_ramp": {
+      "raw": [
+        650,
+        1850
+      ],
+      "temperature_mC": [
+        10000,
+        25000
+      ],
+      "generation": 2,
+      "not_candidate_certification": true,
+      "source": "unloaded fixture preview at physically different probe pads"
+    }
   },
   "m4_next": {
     "old_mount_channels": [
@@ -196,13 +204,13 @@
       {
         "at": 1700,
         "kind": "cal-seat reboot",
-        "generation": 7
+        "generation": 9
       },
       {
         "at": 1760,
         "kind": "second physical reference",
         "channel": 1,
-        "generation": 7,
+        "generation": 9,
         "old_receipt_preserved": true
       },
       {
@@ -217,7 +225,7 @@
       }
     ],
     "current_reference_after_reboot": {
-      "generation": 7,
+      "generation": 9,
       "at": [
         1730,
         1760

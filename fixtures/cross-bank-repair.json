@@ -1,0 +1,84 @@
+{
+  "technical_context": "Rework must preserve an original acceptable firmware+calibration pair while replacing a physically damaged bank, even if active marker wear broken.",
+  "unit": 708,
+  "old_unit_for_external_legacy_read": 431,
+  "current_mount": 205,
+  "actual_old_banks": {
+    "A": {
+      "build": 25,
+      "calibration_format": 3,
+      "accepted_seq": 1,
+      "marker_byte": 63
+    },
+    "B": {
+      "build": 24,
+      "calibration_format": 3,
+      "accepted_seq": 65535,
+      "marker_byte": 63
+    }
+  },
+  "known_calibration_carveout": {
+    "slot_A": [
+      32,
+      80
+    ],
+    "slot_B": [
+      80,
+      128
+    ],
+    "old_format_1_original": [
+      0,
+      32
+    ]
+  },
+  "on_site_after_transfer": [
+    {
+      "at": 2700,
+      "where": "eeprom",
+      "kind": "actual read damage",
+      "slot": "A",
+      "page_start": 40,
+      "physical_readable_prefix": 6,
+      "other_slot_still_ok": true
+    },
+    {
+      "at": 2705,
+      "where": "ROM",
+      "kind": "current marker retained",
+      "trusted_as_delivery": false,
+      "actual_bank": "A"
+    },
+    {
+      "at": 2720,
+      "where": "M4 probe",
+      "kind": "bank B full CRC matches relocated24 and slot B factor at earlier mount",
+      "actual_old_epoch": 9
+    },
+    {
+      "at": 2730,
+      "where": "reference seat",
+      "kind": "current M4-708 had moved to mount205 again, independently acquired full two points",
+      "actual_new_epoch": 11
+    },
+    {
+      "at": 2750,
+      "where": "legacy reader",
+      "kind": "CRC-valid format1 migrated display out",
+      "unit": 431
+    },
+    {
+      "at": 2758,
+      "where": "ROM",
+      "kind": "actual boot B recovered with new same-mount readback",
+      "bank": "B",
+      "cert_for_A_still_historical": 25
+    },
+    {
+      "at": 2820,
+      "where": "course A",
+      "kind": "actual next separate board M4-711 fresh read",
+      "needs_new_board_calibration": true
+    }
+  ],
+  "semantic_remarks": "A marker remains accepted as historical evidence of build25; it is insufficient for present work while its associated actual calibration bytes are not proven. Preserve any submitted raw bytes, use B only after actual reference and board identity prove compatibility."
+}

@@ -2,7 +2,7 @@
   "build": 23,
   "target": "M0",
   "calibration_format": 2,
-  "sha256": "1665090fc700e0faf0ac52cd07290621e95f48f01a5836b76055b4454156414b",
+  "sha256": "0122d1df7f73da1552c0d52b66c7bd2d07dec32b39f98c3e4e84abff2b747e48",
   "length": 155,
   "start_vector_address": 134217728,
   "page_bytes": 16,
@@ -23,7 +23,7 @@
       512
     ]
   },
-  "crc32": 1819066421,
+  "crc32": 4013444652,
   "linked_relative": true,
   "relocations": [
     {

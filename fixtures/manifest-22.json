@@ -2,7 +2,7 @@
   "build": 22,
   "target": "M4",
   "calibration_format": 2,
-  "sha256": "7f02185f3784865fab78bdfac39da3ceac994f03f5dea577b5eacfc20f62b14f",
+  "sha256": "15c8dbbb0299f7a581d8537036222b1a380de202b3c8d6059cd37d4000ffe2e1",
   "length": 154,
   "start_vector_address": 134217728,
   "page_bytes": 16,
@@ -23,7 +23,7 @@
       512
     ]
   },
-  "crc32": 2147645937,
+  "crc32": 118073318,
   "linked_relative": true,
   "relocations": [
     {
