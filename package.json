@@ -7,6 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node bin/workbench.mjs check",
+    "plan": "node bin/workbench.mjs plan",
+    "workbench": "node bin/workbench.mjs",
+    "demo:migration708": "node bin/workbench.mjs demo migration708"
   }
 }
